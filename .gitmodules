@@ -1,0 +1,3 @@
+[submodule "mp-sdk-js"]
+	path = mp-sdk-js
+	url = git@github.com:ailia-ai/mp-sdk-js.git
