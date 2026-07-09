@@ -31,7 +31,7 @@
 
   <body>
       <link rel="shortcut icon" href="">
-      <h3 class="page-header">Motion portrait Avatar</h3>
+      <h3 class="page-header">MotionPortrait Avatar</h3>
       <div>
         <canvas id="mpcanvas"></canvas>
         <video id="video" controls autoplay loop style="display:none;">
@@ -56,7 +56,7 @@
             <div id="tabs-1">
                 <div id="avatar">
                     <div>
-                        <a id="avatarChange" href="#" class="btn btn--blue" style="margin-bottom: 30px;">ChangeAvatar</a>
+                        <a id="avatarChange" href="#" class="btn btn--blue" style="margin-bottom: 30px;">Change Avatar</a>
                     </div>
                     <label class="btn btn-default btn-file" id="lblfilesavtr">
                         Browse File... <input type="file" id="filesavtr" style="display: none;" accept="image/jpg,image/jpeg,image/png">
@@ -98,6 +98,15 @@
                       </div>
                     </div>
                     <div class="row">
+                      <div class="col_left" >
+                        <label>Lens</label>
+                      </div>
+                      <div class="col_right">
+                        <a id="lensChange" href="#" class="btn btn--black">Change</a>
+                        <a id="lensClear" href="#" class="btn btn--gray">Clear</a>
+                      </div>
+                    </div>
+                    <div class="row">
                         <div class="col_left">
                           <label>Cosme</label>
                         </div>                  
@@ -108,15 +117,6 @@
                           <a id="cosmeClear" href="#" class="btn btn--gray">Clear</a>      
                         </div>
                     </div>
-                    <div class="row">
-                      <div class="col_left" >
-                        <label>Len</label>
-                      </div>                  
-                      <div class="col_right">
-                        <a id="LenChange" href="#" class="btn btn--black">Change</a>
-                        <a id="LenClear" href="#" class="btn btn--gray">Clear</a>      
-                      </div>
-                  </div>
                 </div>
             </div>
             <div id="tabs-3">
@@ -125,7 +125,7 @@
                          <a id="animationStart" href="#" class="btn btn--black">Animation</a>
                     </div>
                     <div class="row">
-                         <a id="voiceStart" href="#" class="btn btn--black">Speak</a>
+                         <a id="voiceStart" href="#" class="btn btn--black">Speech</a>
                     </div>
                     <div class="row">
                          <a id="expressionStart" href="#" class="btn btn--black">Expression</a>

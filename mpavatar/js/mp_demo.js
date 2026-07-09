@@ -6,26 +6,26 @@ var mpwebgl, faceIndex = 1,
     cosmeLipIndex = 0, cosmeCheekIndex = 0, cosmeEyeIndex =0,
     animIndex = 0,
     expressionIndex = 0,
-    lenIndex = 0,
+    lensIndex = 0,
     loadingbar, inputbar, footer;
 var beardId, hairId, glassesId;
 function initEvt(){
     $( "#avatarChange" ).bind( "click", onAvatarChange);
     $( "#hairChange" ).bind( "click", onHairChange);
-    $( "#hairClear" ).bind( "click", onhairclear);
+    $( "#hairClear" ).bind( "click", onHairClear);
     $( "#glassesChange" ).bind( "click", onGlassesChange);
-    $( "#glassesClear" ).bind( "click", onglassessclear);
+    $( "#glassesClear" ).bind( "click", onGlassesClear);
     $( "#beardChange" ).bind( "click", onBeardChange);
-    $( "#beardClear" ).bind( "click", onbeardclear);
+    $( "#beardClear" ).bind( "click", onBeardClear);
     $( "#cosmeLip" ).bind( "click", onCosmeLipChange);
     $( "#cosmeCheek" ).bind( "click", onCosmeCheekChange);
     $( "#cosmeEye" ).bind( "click", onCosmeEyeChange);
-    $( "#cosmeClear" ).bind( "click", oncosmeclear);
+    $( "#cosmeClear" ).bind( "click", onCosmeClear);
     $( "#animationStart" ).bind( "click", onAnimationStart);
     $( "#voiceStart" ).bind( "click", onVoiceStart);
     $( "#expressionStart" ).bind( "click", onExpressionChange);
-    $("#LenChange").bind("click", onLenChange);
-    $("#LenClear").bind("click", onLenClear);
+    $( "#lensChange" ).bind("click", onLensChange);
+    $( "#lensClear" ).bind("click", onLensClear);
 }
 function onAvatarChange() {
     if(faceFiles == undefined || faceFiles == null || faceFiles.length <= 0)
@@ -130,35 +130,35 @@ function onAnimationStart() {
     else
          console.log("load animation fail");
 }
-function onLenChange() {
-    if (lenDirs == undefined || lenDirs == null || lenDirs.length <= 0)
+function onLensChange() {
+    if (lensDirs == undefined || lensDirs == null || lensDirs.length <= 0)
         return;
-    var lenId = mpwebgl.instance.loadcontactlen('items/lens/' + lenDirs[lenIndex]);
-    console.log(lenDirs[lenIndex])
+    var lenId = mpwebgl.instance.loadcontactlen('items/lens/' + lensDirs[lensIndex]);
+    console.log(lensDirs[lensIndex])
     if (lenId > 0) {
-        if (++lenIndex == lenDirs.length)
-        lenIndex = 0;
+        if (++lensIndex == lensDirs.length)
+        lensIndex = 0;
     }
     else
         console.error("load len fail");
 }
-function onLenClear() {
+function onLensClear() {
     mpwebgl.instance.unloadcontactlen();
 }
 
-function onhairclear() {
+function onHairClear() {
     mpwebgl.instance.unloadhair();
 }
 
-function onbeardclear() {
+function onBeardClear() {
     mpwebgl.instance.unloadbear();
 }
 
-function onglassessclear() {
+function onGlassesClear() {
     mpwebgl.instance.unloadglasses();
 }
 
-function oncosmeclear() {
+function onCosmeClear() {
     mpwebgl.instance.unloadcosme();
 }
 
@@ -281,7 +281,7 @@ function onCosmeEyeChange() {
     else
         console.error("load comse eye fail");
 }
-function oncosmeclear() {
+function onCosmeClear() {
     mpwebgl.instance.unloadcosme(3); // LIP:0, EYE:1, CHEEK:2, ALL: 3
 }
 function showError(jsonStrErr){
