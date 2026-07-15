@@ -1,3 +1,3 @@
-# MotionPortrait JavaScript Sample
+# MP Animator JavaScript Sample
 
-This is a sample program that uses MotionPortrait technology.
+This is a sample program that uses MP Animator.
