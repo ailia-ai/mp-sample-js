@@ -2,7 +2,7 @@
 
 This is a sample program that uses MP Animator.
 
-![sample](Demo/sample.png)
+![avatar](Demo/avatar.png)
 
 # How to use
 
