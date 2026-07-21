@@ -35,3 +35,9 @@ http://localhost:8000/mpavatar
 You can also specify a port number other than 8000.
 
 ![run](Demo/run.png)
+
+## Operation Manual
+
+For details on how to operate the sample program, please refer to the operation manual at the link below.
+
+[日本語版](https://20260721t153145-dot-ailia-ai-web.wl.r.appspot.com/mp/docs/pdf/mpsdk_js_manual_ja.pdf)
