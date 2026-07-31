@@ -1,6 +1,5 @@
 "use strict"
 var Module = {
-    memoryInitializerPrefixURL: "../mp-sdk-js/",
     preRun: (function() {
         MpFS.prepareResource();
     }),
@@ -58,8 +57,8 @@ var Module = {
     factory(window.jQuery);
 }(function($) {
     var mpwebgl, mpwgl = function() {};
-    var mpFace_, mpRender_, mpCtlAnim_, mpCtlHair_, mpCtlBeard_, mpCtlGlasses_, mpVoice_, mpCosme_, mpAnim_, mpCtlContactLen_;
-    var mpFaceId_, mpHairId_, mpBeardId_, mpGlassesId_, mpExpressionId_, mpCosmeLipId_, mpCosmeCheekId_, mpCosmeEyeId_, mpVoiceId_, mpContactLenId_;
+    var mpFace_, mpRender_, mpCtlAnim_, mpCtlHair_, mpCtlBeard_, mpCtlGlasses_, mpVoice_, mpCosme_, mpAnim_, mpCtlContactLen_, mpCtlAccessory_;
+    var mpFaceId_, mpHairId_, mpBeardId_, mpGlassesId_, mpExpressionId_, mpCosmeLipId_, mpCosmeCheekId_, mpCosmeEyeId_, mpVoiceId_, mpContactLenId_, mpAccessoryId_;
     var audio_, animAudio_;
     var CosmeType = {
         LIP     : 0,
@@ -223,6 +222,7 @@ var Module = {
             mpCtlGlasses_ = mpFace_.GetCtlItem(Module.MpFaceItemType.ITEM_TYPE_GLASSES);
             mpCtlAnim_ = mpFace_.GetCtlAnimation();
             mpCtlContactLen_ = mpFace_.GetCtlItem(Module.MpFaceItemType.ITEM_TYPE_CONTACT_LENS);
+            mpCtlAccessory_ = mpFace_.GetCtlItem(Module.MpFaceItemType.ITEM_TYPE_ACCESSORY);
             mpCosme_ = new Module.MpCosme();
             setInterval(mpwgl.animate, 20);
             _Trigger(LOAD_COMPLETED_EVENT);
@@ -241,6 +241,10 @@ var Module = {
         loadyouravatar: function() {
             bgdraw = true;
             mpwgl.loadavatar(tmpmpFace_);
+            var faceanimPath = 'items/faceanim/faceanim.txt';
+            if (FS.analyzePath(faceanimPath).exists) {
+                mpCtlAnim_.SetExprData(faceanimPath);
+            }
             _Trigger(LOAD_YOURAVATAR_EVENT);
         },
         loadAgingAvatar: function(n, i) {
@@ -311,12 +315,18 @@ var Module = {
             mpCtlAnim_.JSSetParamiv = function(arr) {
                 var data = new Int32Array([arr[0], arr[1], arr[2]]);
                 var nDataBytes = data.length * data.BYTES_PER_ELEMENT;
-                var dataPtr = Module._malloc(nDataBytes);
-                Module.HEAP32.set(data, dataPtr / data.BYTES_PER_ELEMENT);
+                var dataPtr = _malloc(nDataBytes);
+                HEAP32.set(data, dataPtr / data.BYTES_PER_ELEMENT);
                 mpCtlAnim_.SetParamiv(Module.MpCtlAnimationParam.BLINK_FREQS, dataPtr);
             }
             mpCtlAnim_.JSSetParamiv([5, 0, 1]);
-            mpCtlAnim_.SetExprData('items/faceanim.txt');
+            var faceMatch = name.match(/face(\d+)\.bin$/);
+            if (faceMatch != null) {
+                var faceanimPath = 'items/faceanim/faceanim' + faceMatch[1] + '.txt';
+                if (FS.analyzePath(faceanimPath).exists) {
+                    mpCtlAnim_.SetExprData(faceanimPath);
+                }
+            }
             return mpFaceId_;
         },
         setColor:function(type, id, r, g, b){
@@ -623,15 +633,15 @@ var Module = {
             for (var i = 0; i < 32; i++) {
                 gains[i] = (i == expStart + index) ? gain : 0.0;
             }
-            var gainsPtr = Module._malloc(32 * gains.BYTES_PER_ELEMENT);
-            Module.HEAPF32.set(gains, gainsPtr / gains.BYTES_PER_ELEMENT);
+            var gainsPtr = _malloc(32 * gains.BYTES_PER_ELEMENT);
+            HEAPF32.set(gains, gainsPtr / gains.BYTES_PER_ELEMENT);
             try {
                 mpCtlAnim_.Express(milisecond, gainsPtr, weight);
             } catch (e) {
                 mess_ = e;
                 return 0;
             }
-            Module._free(gainsPtr);
+            _free(gainsPtr);
             return 1;
         },
         loadanimation: function(name) {
@@ -758,6 +768,32 @@ var Module = {
                 mpCtlContactLen_.UnsetItem(mpContactLenId_);
                 mpCtlContactLen_.Destroy(mpContactLenId_);
                 mpContactLenId_ = 0;
+            }
+        },
+        loadaccessory: function(name) {
+            if (!_validateMpFace())
+                return 0;
+            if (name == undefined || name == "") {
+                mess_ = "accessory not found";
+                return mpAccessoryId_ = 0;
+            }
+            this.unloadaccessory();
+            try {
+                mpAccessoryId_ = mpCtlAccessory_.Create(name);
+            } catch (e) {
+                mess_ = e;
+                mpAccessoryId_ = 0;
+            }
+            if (mpAccessoryId_ != 0) {
+                mpCtlAccessory_.SetItem(mpAccessoryId_, 0);
+            }
+            return mpAccessoryId_;
+        },
+        unloadaccessory: function() {
+            if (mpAccessoryId_ != undefined && mpAccessoryId_ > 0) {
+                mpCtlAccessory_.UnsetItem(mpAccessoryId_);
+                mpCtlAccessory_.Destroy(mpAccessoryId_);
+                mpAccessoryId_ = 0;
             }
         },
         requestAvatar: function(file, mode, exFP) {
