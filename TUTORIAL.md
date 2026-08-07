@@ -38,7 +38,7 @@ You can also specify a port number other than 8000.
 
 ## Operation Manual
 
-For details on how to operate the sample program, please refer to the operation manual at the link below.
+For details on how to operate the sample program, please refer to the operation manuals at the links below.
 
 [English Version](http://ailia.ai/mp/docs/mp_animator_js_manual_en.pdf)
 
