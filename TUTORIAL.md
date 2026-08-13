@@ -9,7 +9,7 @@
 Clone this repository.
 
 ```
-git clone git@github.com:ailia-ai/mp-sample-js.git
+git clone https://github.com/ailia-ai/mp-sample-js.git
 ```
 
 Fetch the MP Animator SDK, which is included as a git submodule.
